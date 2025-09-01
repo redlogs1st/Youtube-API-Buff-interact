@@ -1,0 +1,508 @@
+﻿<UserControl
+    x:Class="YoutubeAPI_CommentLike.UserControls.WorkSpace"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:gif="clr-namespace:XamlAnimatedGif;assembly=XamlAnimatedGif"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:local="clr-namespace:YoutubeAPI_CommentLike.UserControls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="800"
+    d:DesignWidth="1280"
+    Background="WhiteSmoke"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <!--  Style for DataGridCell  -->
+        <Style TargetType="DataGridCell">
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="LightBlue" />
+                    <Setter Property="Foreground" Value="Black" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  Style for DataGridRow  -->
+        <Style TargetType="DataGridRow">
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="LightBlue" />
+                    <Setter Property="Foreground" Value="Black" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50" />
+            <RowDefinition Height="480" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+
+            <Button
+                Width="70"
+                Height="30"
+                Margin="0,0,10,0"
+                HorizontalAlignment="Right"
+                Background="LightSlateGray" Foreground="WhiteSmoke"
+                Click="Fetch_Click"
+                Content="Reload"
+                FontSize="15"
+                IsEnabled="{Binding IsAPIConnected}" />
+        </StackPanel>
+
+
+        <Grid
+            x:Name="Grid1"
+            Grid.Row="1"
+            Margin="10,0,10,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="0" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <!--  Services  List  -->
+
+            <StackPanel Grid.Row="1">
+                <TextBlock Text="Youtube Comment Services" />
+                <Grid Background="Transparent">
+                    <DataGrid
+                        x:Name="DataGridService"
+                        Height="200"
+                        AutoGenerateColumns="False"
+                        CellStyle="{StaticResource {x:Type DataGridCell}}"
+                        ColumnWidth="100"
+                        HorizontalScrollBarVisibility="Auto"
+                        IsReadOnly="True"
+                        ItemsSource="{Binding YoutubeCommentList}"
+                        RowStyle="{StaticResource {x:Type DataGridRow}}"
+                        SelectedItem="{Binding SelectedCommentService}"
+                        Style="{StaticResource DataGrid.Small}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Width="50"
+                                Binding="{Binding Service}"
+                                Header="ID" />
+                            <DataGridTextColumn
+                                Width="200"
+                                Binding="{Binding Name}"
+                                Header="Name" />
+                            <DataGridTextColumn
+                                Width="100"
+                                Binding="{Binding Type}"
+                                Header="Type" />
+                            <DataGridTextColumn
+                                Width="50"
+                                Binding="{Binding Rate}"
+                                Header="Rate" />
+                            <DataGridTextColumn
+                                Width="50"
+                                Binding="{Binding Min}"
+                                Header="Min" />
+                            <DataGridTextColumn
+                                Width="50"
+                                Binding="{Binding Max}"
+                                Header="Max" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Binding="{Binding Dripfeed}"
+                                Header="Dripfeed" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Binding="{Binding Refill}"
+                                Header="Refill" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Binding="{Binding Cancel}"
+                                Header="Cancel" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Binding="{Binding Category}"
+                                Header="Category" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Image
+                        Width="90"
+                        Height="90"
+                        Margin="0,0,0,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        gif:AnimationBehavior.AnimateInDesignMode="True"
+                        gif:AnimationBehavior.SourceUri="pack://application:,,,/YoutubeAPI_CommentLike;component/Images/LoadingIcon.gif"
+                        Stretch="Uniform"
+                        Visibility="{Binding VisLoading}" />
+                </Grid>
+                <TextBlock Margin="0,10,0,0" Text="Youtube Comments Likes Services" />
+                <Grid Background="Transparent">
+                    <DataGrid
+                        x:Name="DataGridLikes"
+                        Height="200"
+                        Margin="0,0,0,0"
+                        AutoGenerateColumns="False"
+                        CellStyle="{StaticResource {x:Type DataGridCell}}"
+                        HorizontalScrollBarVisibility="Auto"
+                        IsReadOnly="True"
+                        ItemsSource="{Binding YoutubeLikesList}"
+                        RowStyle="{StaticResource {x:Type DataGridRow}}"
+                        SelectedItem="{Binding SelectedCommentsLikesService}"
+                        Style="{StaticResource DataGrid.Small}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Width="50"
+                                Binding="{Binding Service}"
+                                Header="ID" />
+                            <DataGridTextColumn
+                                Width="200"
+                                Binding="{Binding Name}"
+                                Header="Name" />
+                            <DataGridTextColumn
+                                Width="100"
+                                Binding="{Binding Type}"
+                                Header="Type" />
+                            <DataGridTextColumn
+                                Width="50"
+                                Binding="{Binding Rate}"
+                                Header="Rate" />
+                            <DataGridTextColumn
+                                Width="50"
+                                Binding="{Binding Min}"
+                                Header="Min" />
+                            <DataGridTextColumn
+                                Width="50"
+                                Binding="{Binding Max}"
+                                Header="Max" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Binding="{Binding Dripfeed}"
+                                Header="Dripfeed" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Binding="{Binding Refill}"
+                                Header="Refill" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Binding="{Binding Cancel}"
+                                Header="Cancel" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Binding="{Binding Category}"
+                                Header="Category" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <Image
+                        Width="90"
+                        Height="90"
+                        Margin="0,0,0,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        gif:AnimationBehavior.AnimateInDesignMode="True"
+                        gif:AnimationBehavior.SourceUri="pack://application:,,,/YoutubeAPI_CommentLike;component/Images/LoadingIcon.gif"
+                        Stretch="Uniform"
+                        Visibility="{Binding VisLoading}" />
+                </Grid>
+            </StackPanel>
+
+            <!--  Order ID List  -->
+            <Grid
+                Grid.Row="1"
+                Grid.Column="1"
+                Margin="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Width="150"
+                            VerticalAlignment="Center"
+                            Text="User balance ($): " />
+                        <TextBox
+                            Width="150"
+                            IsReadOnly="True"
+                            Text="{Binding Balance}" />
+                    </StackPanel>
+
+                    <TextBlock
+                        Width="150"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Text="Order ID Comment: " />
+
+                    <DataGrid
+                        Height="160"
+                        CellStyle="{StaticResource {x:Type DataGridCell}}"
+                        ItemsSource="{Binding OrderIDComments}"
+                        RowStyle="{StaticResource {x:Type DataGridRow}}"
+                        Style="{StaticResource DataGrid.Small}" />
+
+
+
+                    <TextBlock
+                        Width="150"
+                        Margin="0,15,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Text="Order ID Comments Likes: " />
+                    <DataGrid
+                        Height="200"
+                        CellStyle="{StaticResource {x:Type DataGridCell}}"
+                        ItemsSource="{Binding OrderIDCommentsLikes}"
+                        RowStyle="{StaticResource {x:Type DataGridRow}}"
+                        Style="{StaticResource DataGrid.Small}" />
+
+
+
+                </StackPanel>
+            </Grid>
+
+
+
+        </Grid>
+
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="10">
+
+                    <StackPanel Height="30" Orientation="Horizontal">
+                        <TextBlock
+                            Width="130"
+                            VerticalAlignment="Center"
+                            Text="Comment Service ID: " />
+                        <TextBox
+                            Width="200"
+                            Height="25"
+                            VerticalAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            IsReadOnly="True"
+                            Text="{Binding SelectedCommentService.Service}" />
+                    </StackPanel>
+                    <StackPanel Height="30" Orientation="Horizontal">
+                        <TextBlock
+                            Width="150"
+                            VerticalAlignment="Center"
+                            Text="Comments Likes Service ID: " />
+                        <TextBox
+                            Width="200"
+                            Height="25"
+                            VerticalAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            IsReadOnly="True"
+                            Text="{Binding SelectedCommentsLikesService.Service}" />
+                    </StackPanel>
+                    <StackPanel Height="30" Orientation="Horizontal">
+                        <TextBlock
+                            Width="130"
+                            VerticalAlignment="Center"
+                            Text="Video Link: " />
+                        <TextBox
+                            Width="200"
+                            Height="25"
+                            VerticalAlignment="Center"
+                            Background="AliceBlue"
+                            Text="{Binding VideoLink}" />
+                    </StackPanel>
+                    <StackPanel
+                        Height="30"
+                        Margin="0,5,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="130"
+                            VerticalAlignment="Center"
+                            Text="Number of Comment: " />
+                        <hc:NumericUpDown
+                            Width="100"
+                            Height="25"
+                            Background="AliceBlue"
+                            Increment="1"
+                            Maximum="{Binding SelectedCommentService.Max}"
+                            Minimum="{Binding SelectedCommentService.Min}"
+                            Value="{Binding NumberOfComment}" />
+                    </StackPanel>
+                    <StackPanel
+                        Height="120"
+                        Margin="0,5,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="130"
+                            VerticalAlignment="Top"
+                            Text="Comments list: " />
+                        <TextBox
+                            x:Name="TextBoxComments"
+                            Width="220"
+                            Height="100"
+                            Margin="0,0,0,5"
+                            VerticalAlignment="Top"
+                            HorizontalContentAlignment="Left"
+                            VerticalContentAlignment="Top"
+                            Background="AliceBlue"
+                            BorderBrush="AliceBlue"
+                            HorizontalScrollBarVisibility="Auto"
+                            KeyDown="TextBox_KeyDown"
+                            Text="{Binding CommentList}"
+                            TextWrapping="NoWrap"
+                            VerticalScrollBarVisibility="Auto" />
+
+                    </StackPanel>
+
+
+
+
+
+
+                </StackPanel>
+
+
+                <!--  Comment Like Params  -->
+                <StackPanel Grid.Column="1">
+
+                    <StackPanel
+                        Height="30"
+                        Margin="0,5,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="160"
+                            VerticalAlignment="Center"
+                            Text="Number of Highest comment: " />
+                        <hc:NumericUpDown
+                            Width="100"
+                            Height="25"
+                            Background="AliceBlue"
+                            Increment="1"
+                            Maximum="{Binding SelectedCommentService.Max}"
+                            Minimum="1"
+                            Value="{Binding NumberHighestComment}" />
+                    </StackPanel>
+
+                    <StackPanel
+                        Height="30"
+                        Margin="0,5,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="160"
+                            VerticalAlignment="Center"
+                            Text="Number of Lowest comment: " />
+                        <hc:NumericUpDown
+                            Width="100"
+                            Height="25"
+                            Background="AliceBlue"
+                            Increment="1"
+                            Maximum="{Binding SelectedCommentService.Max}"
+                            Minimum="1"
+                            Value="{Binding NumberLowestComment}" />
+                    </StackPanel>
+
+                    <StackPanel
+                        Height="30"
+                        Margin="0,5,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="200"
+                            VerticalAlignment="Center"
+                            Text="Likes number for Highest comments: " />
+                        <hc:NumericUpDown
+                            Width="100"
+                            Height="25"
+                            Background="AliceBlue"
+                            Increment="1"
+                            Maximum="{Binding SelectedCommentsLikesService.Max}"
+                            Minimum="{Binding SelectedCommentsLikesService.Min}"
+                            Value="{Binding NumberOfLikeForHighestComment}" />
+                    </StackPanel>
+                    <StackPanel
+                        Height="30"
+                        Margin="0,5,0,0"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="200"
+                            VerticalAlignment="Center"
+                            Text="Likes number for Lowest comments: " />
+                        <hc:NumericUpDown
+                            Width="100"
+                            Height="25"
+                            Background="AliceBlue"
+                            Increment="1"
+                            Maximum="{Binding SelectedCommentsLikesService.Max}"
+                            Minimum="{Binding SelectedCommentsLikesService.Min}"
+                            Value="{Binding NumberOfLikeForLowestComment}" />
+                    </StackPanel>
+                    <!--  Action Button  -->
+                    <StackPanel
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        IsEnabled="{Binding ServiceCompleteLoading}"
+                        Orientation="Horizontal">
+                        <Button
+                            Width="130"
+                            Height="40"
+                            Margin="0,0,10,0"
+                            HorizontalAlignment="Right"
+                            Background="LightSlateGray"
+                            Click="Submit_Click"
+                            Content="Add Comment"
+                            FontSize="15"
+                            Foreground="White"
+                            IsEnabled="{Binding IsAuto, Converter={StaticResource Boolean2BooleanReConverter}}" />
+                        <ToggleButton
+                            x:Name="ButtonStartAuto"
+                            Width="110"
+                            Height="40"
+                            HorizontalAlignment="Right"
+                            Background="DarkSeaGreen"
+                            Click="AutoProcess_Click"
+                            Content="Start Auto"
+                            FontSize="15"
+                            IsEnabled="{Binding IsAuto, Converter={StaticResource Boolean2BooleanReConverter}}" />
+                        <ToggleButton
+                            x:Name="ButtonStopAuto"
+                            Width="110"
+                            Height="40"
+                            Margin="10,0,0,0"
+                            HorizontalAlignment="Right"
+                            Background="Orange"
+                            Click="AutoProcess_Click"
+                            Content="Stop Auto"
+                            FontSize="15"
+                            IsEnabled="{Binding IsAuto}" />
+                    </StackPanel>
+                </StackPanel>
+
+            </Grid>
+
+            <!--  Log  -->
+            <Grid Grid.Column="1" Background="Transparent">
+                <StackPanel>
+                    <TextBlock
+                        Width="150"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Text="Logs: " />
+                    <TextBox
+                        Height="190"
+                        IsReadOnly="True"
+                        Text="{Binding ResponseJson}" />
+
+
+                </StackPanel>
+            </Grid>
+
+        </Grid>
+
+
+    </Grid>
+
+</UserControl>
